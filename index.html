@@ -3,118 +3,247 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Monitoring Pemilah Warna IoT</title>
+  <title>Smart Color Sorter | IoT Dashboard</title>
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #090d16;
+      --card: rgba(30, 41, 59, 0.7);
+      --card-border: rgba(148, 163, 184, 0.15);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --merah: #ef4444;
-      --hijau: #22c55e;
+      --merah: #f43f5e;
+      --hijau: #10b981;
       --biru: #3b82f6;
       --accent: #38bdf8;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 20px; display: flex; justify-content: center; }
-    .container { width: 100%; max-width: 720px; }
-
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
-    h1 { font-size: 1.4rem; font-weight: 700; }
-    .badge { padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: #334155; }
-    .badge.online { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
-    .badge.offline { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
-
-    .status-bar {
-      background: var(--card); padding: 16px 20px; border-radius: 12px; margin-bottom: 20px;
-      display: flex; justify-content: space-between; align-items: center; border: 1px solid #334155;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    
+    body {
+      background: radial-gradient(circle at top right, #1e293b 0%, #090d16 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px;
+      display: flex;
+      justify-content: center;
     }
-    .status-label { color: var(--muted); font-size: 0.85rem; }
-    .status-value { font-size: 1.3rem; font-weight: 800; color: var(--accent); letter-spacing: 1px; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 20px; }
+    .container { width: 100%; max-width: 820px; }
+
+    /* Header & Dual Status Badges */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      padding: 18px 22px;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+    }
+
+    .title-area h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; }
+    .title-area p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    .badge-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    .badge.online { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge.online .dot { background: #10b981; box-shadow: 0 0 8px #10b981; animation: pulse 1.8s infinite; }
+
+    .badge.offline { background: rgba(244, 63, 94, 0.15); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .badge.offline .dot { background: #f43f5e; }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+
+    /* Status Mesin & Deteksi Terakhir */
+    .status-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .status-box {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      padding: 18px 22px;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .status-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+    .status-value { font-size: 1.5rem; font-weight: 800; color: var(--accent); letter-spacing: 1px; }
+
+    /* Grid Counter Warna */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
     .card {
-      background: var(--card); padding: 20px; border-radius: 12px; text-align: center;
-      border-top: 4px solid #475569; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.2);
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      padding: 22px 18px;
+      border-radius: 16px;
+      text-align: center;
+      border: 1px solid var(--card-border);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .card.merah { border-color: var(--merah); }
-    .card.hijau { border-color: var(--hijau); }
-    .card.biru  { border-color: var(--biru); }
-    .card.total { border-color: var(--accent); }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4); }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .card.merah::before { background: linear-gradient(90deg, #e11d48, #fb7185); }
+    .card.hijau::before { background: linear-gradient(90deg, #059669, #34d399); }
+    .card.biru::before  { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+    .card.total::before { background: linear-gradient(90deg, #0284c7, #38bdf8); }
 
-    .card h3 { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
-    .card .angka { font-size: 2.4rem; font-weight: 800; }
+    .card h3 { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .card .sub { font-size: 0.75rem; color: #64748b; margin-bottom: 10px; }
+    .card .angka { font-size: 2.7rem; font-weight: 800; line-height: 1.1; }
     .card.merah .angka { color: var(--merah); }
     .card.hijau .angka { color: var(--hijau); }
     .card.biru  .angka { color: var(--biru); }
+    .card.total .angka { color: var(--text); }
 
-    .panel { background: var(--card); padding: 20px; border-radius: 12px; border: 1px solid #334155; margin-bottom: 20px; }
-    .panel h2 { font-size: 0.95rem; margin-bottom: 12px; color: var(--muted); }
+    /* Panel Kontrol */
+    .panel {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      padding: 20px 22px;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      margin-bottom: 20px;
+    }
+    .panel h2 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 14px; color: var(--muted); }
+    
     .controls { display: flex; gap: 10px; flex-wrap: wrap; }
     button {
-      padding: 10px 18px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;
-      transition: opacity 0.2s; font-size: 0.9rem;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.88rem;
     }
-    button:hover { opacity: 0.85; }
-    .btn-reset { background: var(--merah); color: white; }
-    .btn-sync  { background: #334155; color: white; }
+    button:active { transform: scale(0.97); }
+    .btn-reset { background: linear-gradient(135deg, #e11d48, #be123c); color: white; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3); }
+    .btn-reset:hover { filter: brightness(1.1); }
+    .btn-sync  { background: #334155; color: #f8fafc; border: 1px solid #475569; }
+    .btn-sync:hover  { background: #475569; }
 
     .http-box { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
     input {
-      background: #0f172a; border: 1px solid #334155; color: white; padding: 8px 12px;
-      border-radius: 8px; flex: 1; min-width: 180px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid #334155;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+      flex: 1;
+      min-width: 180px;
+      font-size: 0.88rem;
     }
-    .note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+    input:focus { outline: none; border-color: var(--accent); }
+    .note { font-size: 0.76rem; color: #64748b; margin-top: 10px; line-height: 1.4; }
 
+    /* Log Komunikasi */
+    .log-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .btn-clear-log { background: transparent; color: var(--muted); padding: 4px 8px; font-size: 0.75rem; border: 1px solid #334155; }
     .log-box {
-      background: #0b1120; padding: 12px; border-radius: 8px; height: 140px; overflow-y: auto;
-      font-family: monospace; font-size: 0.82rem; color: #cbd5e1; border: 1px solid #1e293b;
+      background: #060911;
+      padding: 12px 14px;
+      border-radius: 10px;
+      height: 150px;
+      overflow-y: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      border: 1px solid #1e293b;
     }
-    .log-box div { margin-bottom: 4px; border-bottom: 1px solid #1e293b; padding-bottom: 2px; }
+    .log-box div { margin-bottom: 5px; border-bottom: 1px solid rgba(30, 41, 59, 0.6); padding-bottom: 4px; }
+
+    @media (max-width: 520px) {
+      .status-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
 <div class="container">
   <header>
-    <h1>Pemilah Warna ESP32</h1>
-    <span id="mqttBadge" class="badge offline">EMQX: Terputus</span>
+    <div class="title-area">
+      <h1>Pemilah Warna IoT</h1>
+      <p>Monitoring Konveyor & Sensor TCS34725</p>
+    </div>
+    <div class="badge-group">
+      <span id="espBadge" class="badge offline"><span class="dot"></span><span class="txt">ESP32: Terputus</span></span>
+      <span id="mqttBadge" class="badge offline"><span class="dot"></span><span class="txt">EMQX: Terputus</span></span>
+    </div>
   </header>
 
-  <div class="status-bar">
-    <div>
+  <div class="status-grid">
+    <div class="status-box">
       <div class="status-label">Status Mesin (LCD)</div>
       <div id="statusMesin" class="status-value">STBY</div>
     </div>
-    <div style="text-align: right;">
-      <div class="status-label">Deteksi Terakhir</div>
+    <div class="status-box">
+      <div class="status-label">Deteksi Warna Terakhir</div>
       <div id="warnaTerakhir" class="status-value" style="color: #f8fafc;">-</div>
     </div>
   </div>
 
   <div class="grid">
     <div class="card merah">
-      <h3>Merah (Kiri 45°)</h3>
+      <h3>Merah</h3>
+      <div class="sub">Servo Kiri (45°)</div>
       <div id="jmlMerah" class="angka">0</div>
     </div>
     <div class="card hijau">
-      <h3>Hijau (Lurus 0°)</h3>
+      <h3>Hijau</h3>
+      <div class="sub">Servo Lurus (0°)</div>
       <div id="jmlHijau" class="angka">0</div>
     </div>
     <div class="card biru">
-      <h3>Biru (Kanan 100°)</h3>
+      <h3>Biru</h3>
+      <div class="sub">Servo Kanan (100°)</div>
       <div id="jmlBiru" class="angka">0</div>
     </div>
     <div class="card total">
       <h3>Total Barang</h3>
+      <div class="sub">Akumulasi Terpilah</div>
       <div id="jmlTotal" class="angka">0</div>
     </div>
   </div>
 
   <div class="panel">
-    <h2>Kontrol Jarak Jauh & Lokal</h2>
+    <h2>Kontrol & Sinkronisasi</h2>
     <div class="controls">
       <button class="btn-reset" onclick="kirimPerintahReset()">Reset Counter</button>
       <button class="btn-sync" onclick="ambilDataHTTP()">Sync HTTP Lokal</button>
@@ -124,27 +253,31 @@
       <input type="text" id="espIpInput" placeholder="IP ESP32 (contoh: 192.168.1.15)" value="192.168.1.100">
       <button class="btn-sync" onclick="simpanIp()">Simpan IP</button>
     </div>
-    <div class="note">*Di GitHub Pages (HTTPS), kontrol otomatis lewat EMQX MQTT. Fitur IP HTTP Lokal hanya aktif jika file dibuka langsung di jaringan lokal.</div>
+    <div class="note">*Di GitHub Pages (HTTPS), kontrol berjalan otomatis lewat EMQX MQTT. Fitur IP HTTP Lokal hanya aktif jika file dibuka langsung dari penyimpanan lokal dalam satu jaringan Wi-Fi.</div>
   </div>
 
   <div class="panel">
-    <h2>Log Komunikasi</h2>
+    <div class="log-header">
+      <h2 style="margin-bottom:0;">Log Komunikasi</h2>
+      <button class="btn-clear-log" onclick="document.getElementById('logArea').innerHTML=''">Bersihkan Log</button>
+    </div>
     <div id="logArea" class="log-box"></div>
   </div>
 </div>
 
 <script>
   // =========================================================
-  // 1. KONFIGURASI EMQX SERVERLESS (WAJIB DISESUAIKAN)
+  // 1. KONFIGURASI EMQX SERVERLESS
   // =========================================================
-  const EMQX_HOST = "jece65f5.ala.asia-southeast1.emqxsl.com"; // Ganti dengan Address EMQX
-  const EMQX_PORT = 8084; // Port WSS wajib untuk browser/GitHub Pages
+  const EMQX_HOST = "jece65f5.ala.asia-southeast1.emqxsl.com";
+  const EMQX_PORT = 8084;
   const EMQX_USER = "dashboard";
   const EMQX_PASS = "1234";
 
   const TOPIC_DATA    = "pemilah/warna/data";
   const TOPIC_STATUS  = "pemilah/warna/status";
   const TOPIC_KONTROL = "pemilah/warna/kontrol";
+  const TOPIC_KONEKSI = "pemilah/warna/koneksi"; // Topik status online/offline ESP32
 
   // =========================================================
   // 2. KONEKSI MQTT WEBSOCKET
@@ -161,28 +294,36 @@
   });
 
   client.on("connect", () => {
-    updateBadge(true);
+    updateBadge("mqttBadge", "EMQX", true);
     tambahLog("Terhubung ke EMQX (" + EMQX_HOST + ")");
-    client.subscribe([TOPIC_DATA, TOPIC_STATUS], (err) => {
-      if (!err) tambahLog("Berhasil subscribe topik data & status.");
+    client.subscribe([TOPIC_DATA, TOPIC_STATUS, TOPIC_KONEKSI], (err) => {
+      if (!err) tambahLog("Berhasil subscribe topik data, status & koneksi ESP32.");
     });
   });
 
-  client.on("close", () => updateBadge(false));
+  client.on("close", () => {
+    updateBadge("mqttBadge", "EMQX", false);
+    updateBadge("espBadge", "ESP32", false);
+  });
+
   client.on("error", (err) => tambahLog("MQTT Error: " + err.message));
 
   client.on("message", (topic, message) => {
-    const payload = message.toString();
+    const payload = message.toString().trim();
     tambahLog(`[${topic}] ${payload}`);
 
-    if (topic === TOPIC_DATA) {
+    if (topic === TOPIC_KONEKSI) {
+      updateBadge("espBadge", "ESP32", payload === "ONLINE");
+    } else if (topic === TOPIC_DATA) {
+      updateBadge("espBadge", "ESP32", true);
       try {
         updateTampilan(JSON.parse(payload));
       } catch (e) {
         tambahLog("Format JSON tidak valid");
       }
     } else if (topic === TOPIC_STATUS) {
-      document.getElementById("statusMesin").innerText = payload.trim();
+      updateBadge("espBadge", "ESP32", true);
+      document.getElementById("statusMesin").innerText = payload;
     }
   });
 
@@ -209,6 +350,7 @@
       const res = await fetch(`${getEspBaseUrl()}/data`);
       const data = await res.json();
       updateTampilan(data);
+      updateBadge("espBadge", "ESP32", true);
       tambahLog("HTTP GET /data sukses");
     } catch (err) {
       tambahLog("HTTP GET gagal (Pastikan 1 Wi-Fi & IP benar)");
@@ -233,12 +375,19 @@
     if (data.hijau !== undefined) document.getElementById("jmlHijau").innerText = data.hijau;
     if (data.biru  !== undefined) document.getElementById("jmlBiru").innerText  = data.biru;
     if (data.total !== undefined) document.getElementById("jmlTotal").innerText = data.total;
-    if (data.warna !== undefined) document.getElementById("warnaTerakhir").innerText = data.warna;
+    if (data.warna !== undefined) {
+      const elWarna = document.getElementById("warnaTerakhir");
+      elWarna.innerText = data.warna;
+      if (data.warna === "MERAH") elWarna.style.color = "var(--merah)";
+      else if (data.warna === "HIJAU") elWarna.style.color = "var(--hijau)";
+      else if (data.warna === "BIRU") elWarna.style.color = "var(--biru)";
+      else elWarna.style.color = "#f8fafc";
+    }
   }
 
-  function updateBadge(isOnline) {
-    const badge = document.getElementById("mqttBadge");
-    badge.innerText = isOnline ? "EMQX: Terhubung" : "EMQX: Terputus";
+  function updateBadge(elementId, label, isOnline) {
+    const badge = document.getElementById(elementId);
+    badge.querySelector(".txt").innerText = `${label}: ${isOnline ? "Terhubung" : "Terputus"}`;
     badge.className = "badge " + (isOnline ? "online" : "offline");
   }
 
