@@ -15,6 +15,7 @@
       --merah: #f43f5e;
       --hijau: #10b981;
       --biru: #3b82f6;
+      --tolak: #f59e0b;
       --accent: #38bdf8;
     }
 
@@ -232,7 +233,7 @@
     </div>
     <div class="card biru">
       <h3>Biru</h3>
-      <div class="sub">Servo Kanan (100°)</div>
+      <div class="sub">Servo Kanan (130°)</div>
       <div id="jmlBiru" class="angka">0</div>
     </div>
     <div class="card total">
@@ -277,7 +278,7 @@
   const TOPIC_DATA    = "pemilah/warna/data";
   const TOPIC_STATUS  = "pemilah/warna/status";
   const TOPIC_KONTROL = "pemilah/warna/kontrol";
-  const TOPIC_KONEKSI = "pemilah/warna/koneksi"; // Topik status online/offline ESP32
+  const TOPIC_KONEKSI = "pemilah/warna/koneksi";
 
   // =========================================================
   // 2. KONEKSI MQTT WEBSOCKET
@@ -381,6 +382,7 @@
       if (data.warna === "MERAH") elWarna.style.color = "var(--merah)";
       else if (data.warna === "HIJAU") elWarna.style.color = "var(--hijau)";
       else if (data.warna === "BIRU") elWarna.style.color = "var(--biru)";
+      else if (data.warna === "TOLAK") elWarna.style.color = "var(--tolak)";
       else elWarna.style.color = "#f8fafc";
     }
   }
