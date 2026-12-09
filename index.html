@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ErGeBe Color Sorting | Industrial IoT Telemetry</title>
+  <title>ErGeBe Color Sorting | Public Monitoring</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -14,9 +14,7 @@
     :root {
       --bg-base: #060913;
       --bg-surface: rgba(17, 24, 39, 0.72);
-      --bg-elevated: rgba(30, 41, 59, 0.65);
       --border: rgba(148, 163, 184, 0.14);
-      --border-highlight: rgba(56, 189, 248, 0.35);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
@@ -47,12 +45,8 @@
       padding: 20px;
     }
 
-    .wrapper {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
+    .wrapper { max-width: 1120px; margin: 0 auto; }
 
-    /* TOP NAVIGATION BAR */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -68,11 +62,7 @@
       box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand { display: flex; align-items: center; gap: 14px; }
 
     .brand-icon {
       height: 54px;
@@ -85,11 +75,7 @@
       box-shadow: 0 4px 16px rgba(56, 189, 248, 0.25);
     }
 
-    .brand-icon img {
-      height: 100%;
-      width: auto;
-      object-fit: contain;
-    }
+    .brand-icon img { height: 100%; width: auto; object-fit: contain; }
 
     .brand-text h1 {
       font-size: 1.25rem;
@@ -110,18 +96,9 @@
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
 
-    .brand-text p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .brand-text p { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
 
-    .telemetry-pills {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .telemetry-pills { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .pill {
       display: inline-flex;
@@ -131,35 +108,13 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 0.02em;
-      transition: all 0.3s ease;
     }
 
-    .pill .led {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-    }
-
-    .pill.online {
-      background: rgba(16, 185, 129, 0.12);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-    .pill.online .led {
-      background: #10b981;
-      box-shadow: 0 0 10px #10b981;
-      animation: blink 1.6s infinite;
-    }
-
-    .pill.offline {
-      background: rgba(244, 63, 94, 0.12);
-      color: #fb7185;
-      border: 1px solid rgba(244, 63, 94, 0.35);
-    }
-    .pill.offline .led {
-      background: #f43f5e;
-    }
+    .pill .led { width: 8px; height: 8px; border-radius: 50%; }
+    .pill.online { background: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .pill.online .led { background: #10b981; box-shadow: 0 0 10px #10b981; animation: blink 1.6s infinite; }
+    .pill.offline { background: rgba(244, 63, 94, 0.12); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .pill.offline .led { background: #f43f5e; }
 
     .clock-box {
       font-family: 'JetBrains Mono', monospace;
@@ -176,13 +131,7 @@
       50% { opacity: 0.45; transform: scale(0.85); }
     }
 
-    /* KPI COUNTER CARDS */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 20px;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
 
     .kpi-card {
       background: var(--bg-surface);
@@ -190,92 +139,34 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 20px;
-      position: relative;
-      overflow: hidden;
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .kpi-card:hover {
-      transform: translateY(-4px);
-    }
-
+    .kpi-card:hover { transform: translateY(-4px); }
     .kpi-card.red:hover { border-color: rgba(244, 63, 94, 0.5); }
     .kpi-card.green:hover { border-color: rgba(16, 185, 129, 0.5); }
     .kpi-card.blue:hover { border-color: rgba(59, 130, 246, 0.5); }
     .kpi-card.total:hover { border-color: rgba(56, 189, 248, 0.5); }
 
-    .kpi-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .kpi-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-
-    .kpi-angle {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-    }
-
-    .kpi-value {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 2.6rem;
-      font-weight: 700;
-      line-height: 1;
-      margin-bottom: 12px;
-    }
+    .kpi-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .kpi-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+    .kpi-angle { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; padding: 3px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.06); color: var(--text-muted); }
+    .kpi-value { font-family: 'JetBrains Mono', monospace; font-size: 2.6rem; font-weight: 700; line-height: 1; margin-bottom: 12px; }
 
     .kpi-card.red .kpi-value { color: var(--red); text-shadow: 0 0 24px var(--red-glow); }
     .kpi-card.green .kpi-value { color: var(--green); text-shadow: 0 0 24px var(--green-glow); }
     .kpi-card.blue .kpi-value { color: var(--blue); text-shadow: 0 0 24px var(--blue-glow); }
     .kpi-card.total .kpi-value { color: var(--text-main); }
 
-    .kpi-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--text-dim);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.07);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 99px;
-      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    }
+    .kpi-footer { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: var(--text-dim); }
+    .progress-track { width: 100%; height: 5px; background: rgba(255, 255, 255, 0.07); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 99px; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
     .red .progress-fill { background: var(--red); }
     .green .progress-fill { background: var(--green); }
     .blue .progress-fill { background: var(--blue); }
     .total .progress-fill { background: var(--cyan); width: 100%; }
 
-    /* MIDDLE SECTION: LIVE MACHINE TWIN + CHART */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 20px;
-      margin-bottom: 20px;
-    }
+    .main-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; margin-bottom: 20px; }
 
     .panel {
       background: var(--bg-surface);
@@ -297,7 +188,6 @@
       align-items: center;
     }
 
-    /* LIVE STATUS & SERVO VISUALIZER */
     .lcd-screen {
       background: linear-gradient(180deg, #091526 0%, #060d18 100%);
       border: 1px solid rgba(56, 189, 248, 0.25);
@@ -310,219 +200,31 @@
       box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.6);
     }
 
-    .lcd-item span {
-      display: block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-dim);
-      margin-bottom: 4px;
-    }
+    .lcd-item span { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); margin-bottom: 4px; }
+    .lcd-item strong { font-family: 'JetBrains Mono', monospace; font-size: 1.45rem; font-weight: 700; color: var(--cyan); }
 
-    .lcd-item strong {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--cyan);
-    }
+    .servo-stage { background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; }
+    .servo-labels { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; margin-bottom: 10px; padding: 0 12px; }
+    .servo-canvas-box { position: relative; height: 110px; display: flex; justify-content: center; align-items: flex-end; overflow: hidden; }
+    .servo-arc { width: 180px; height: 90px; border-top-left-radius: 100px; border-top-right-radius: 100px; border: 2px dashed rgba(148, 163, 184, 0.25); border-bottom: none; position: relative; }
+    .servo-arm { position: absolute; bottom: 0; left: 50%; width: 6px; height: 78px; background: linear-gradient(to top, #38bdf8, #f8fafc); border-radius: 99px; transform-origin: bottom center; transform: translateX(-50%) rotate(0deg); transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 0 12px rgba(56, 189, 248, 0.6); }
+    .servo-hub { position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50%; background: #0f172a; border: 3px solid var(--cyan); }
+    .servo-caption { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted); margin-top: 10px; }
 
-    /* VISUAL SERVO ACTUATOR */
-    .servo-stage {
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: center;
-    }
+    .chart-box { position: relative; height: 215px; display: flex; align-items: center; justify-content: center; }
 
-    .servo-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-      padding: 0 12px;
-    }
+    .bottom-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
 
-    .servo-canvas-box {
-      position: relative;
-      height: 110px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      overflow: hidden;
-    }
+    .history-list { max-height: 150px; overflow-y: auto; margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .history-item { display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.65); padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; border-left: 3px solid var(--cyan); }
 
-    .servo-arc {
-      width: 180px;
-      height: 90px;
-      border-top-left-radius: 100px;
-      border-top-right-radius: 100px;
-      border: 2px dashed rgba(148, 163, 184, 0.25);
-      border-bottom: none;
-      position: relative;
-    }
+    .terminal { background: #04070e; border: 1px solid rgba(30, 41, 59, 0.9); border-radius: 12px; padding: 12px; height: 120px; overflow-y: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: #94a3b8; }
+    .terminal div { padding: 3px 0; border-bottom: 1px solid rgba(30, 41, 59, 0.45); }
 
-    .servo-arm {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      width: 6px;
-      height: 78px;
-      background: linear-gradient(to top, #38bdf8, #f8fafc);
-      border-radius: 99px;
-      transform-origin: bottom center;
-      transform: translateX(-50%) rotate(0deg);
-      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
-    }
-
-    .servo-hub {
-      position: absolute;
-      bottom: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #0f172a;
-      border: 3px solid var(--cyan);
-    }
-
-    .servo-caption {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 10px;
-    }
-
-    /* CHART CONTAINER */
-    .chart-box {
-      position: relative;
-      height: 215px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* BOTTOM GRID: CONTROLS + HISTORY + CONSOLE */
-    .bottom-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 20px;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    button {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s ease;
-    }
-    button:active { transform: scale(0.97); }
-
-    .btn-danger {
-      background: linear-gradient(135deg, #e11d48, #be123c);
-      color: white;
-      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.3);
-    }
-    .btn-danger:hover { filter: brightness(1.1); }
-
-    .btn-secondary {
-      background: rgba(51, 65, 85, 0.8);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover { background: rgba(71, 85, 105, 0.9); }
-
-    .btn-export {
-      background: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-    .btn-export:hover { background: rgba(16, 185, 129, 0.25); }
-
-    .helper-text {
-      font-size: 0.74rem;
-      color: var(--text-dim);
-      margin-top: 10px;
-      line-height: 1.45;
-    }
-
-    .panel-banner {
-      margin-top: 16px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      height: 175px;
-      background: #090d16;
-    }
-
-    .panel-banner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 25%;
-      display: block;
-    }
-
-    /* HISTORY LIST & TERMINAL */
-    .history-list {
-      max-height: 120px;
-      overflow-y: auto;
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .history-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(15, 23, 42, 0.65);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      border-left: 3px solid var(--cyan);
-    }
-
-    .terminal {
-      background: #04070e;
-      border: 1px solid rgba(30, 41, 59, 0.9);
-      border-radius: 12px;
-      padding: 12px;
-      height: 135px;
-      overflow-y: auto;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: #94a3b8;
-    }
-
-    .terminal div {
-      padding: 3px 0;
-      border-bottom: 1px solid rgba(30, 41, 59, 0.45);
-    }
-
-    /* RESPONSIVE */
     @media (max-width: 900px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .main-grid, .bottom-grid { grid-template-columns: 1fr; }
+      .main-grid { grid-template-columns: 1fr; }
     }
-
     @media (max-width: 480px) {
       .kpi-grid { grid-template-columns: 1fr; }
       .lcd-screen { flex-direction: column; align-items: flex-start; gap: 12px; }
@@ -539,7 +241,7 @@
         <img src="logo.jpeg" alt="Logo ErGeBe Color Sorting">
       </div>
       <div class="brand-text">
-        <h1>ErGeBe Color Sorting <span class="tag-version">ESP32 + EMQX</span></h1>
+        <h1>ErGeBe Color Sorting <span class="tag-version">PUBLIC VIEW</span></h1>
         <p>Sistem Otomasi Konveyor & Klasifikasi RGB TCS34725</p>
       </div>
     </div>
@@ -554,54 +256,30 @@
   <!-- 4 KPI CARDS -->
   <section class="kpi-grid">
     <div class="kpi-card red">
-      <div class="kpi-header">
-        <span class="kpi-title">Kategori Merah</span>
-        <span class="kpi-angle">Servo 45°</span>
-      </div>
+      <div class="kpi-header"><span class="kpi-title">Kategori Merah</span><span class="kpi-angle">Servo 45°</span></div>
       <div id="jmlMerah" class="kpi-value">0</div>
-      <div class="kpi-footer">
-        <span>Jalur Kiri</span>
-        <span id="pctMerah">0%</span>
-      </div>
+      <div class="kpi-footer"><span>Jalur Kiri</span><span id="pctMerah">0%</span></div>
       <div class="progress-track"><div id="barMerah" class="progress-fill"></div></div>
     </div>
 
     <div class="kpi-card green">
-      <div class="kpi-header">
-        <span class="kpi-title">Kategori Hijau</span>
-        <span class="kpi-angle">Servo 0°</span>
-      </div>
+      <div class="kpi-header"><span class="kpi-title">Kategori Hijau</span><span class="kpi-angle">Servo 0°</span></div>
       <div id="jmlHijau" class="kpi-value">0</div>
-      <div class="kpi-footer">
-        <span>Jalur Lurus</span>
-        <span id="pctHijau">0%</span>
-      </div>
+      <div class="kpi-footer"><span>Jalur Lurus</span><span id="pctHijau">0%</span></div>
       <div class="progress-track"><div id="barHijau" class="progress-fill"></div></div>
     </div>
 
     <div class="kpi-card blue">
-      <div class="kpi-header">
-        <span class="kpi-title">Kategori Biru</span>
-        <span class="kpi-angle">Servo 130°</span>
-      </div>
+      <div class="kpi-header"><span class="kpi-title">Kategori Biru</span><span class="kpi-angle">Servo 130°</span></div>
       <div id="jmlBiru" class="kpi-value">0</div>
-      <div class="kpi-footer">
-        <span>Jalur Kanan</span>
-        <span id="pctBiru">0%</span>
-      </div>
+      <div class="kpi-footer"><span>Jalur Kanan</span><span id="pctBiru">0%</span></div>
       <div class="progress-track"><div id="barBiru" class="progress-fill"></div></div>
     </div>
 
     <div class="kpi-card total">
-      <div class="kpi-header">
-        <span class="kpi-title">Total Terpilah</span>
-        <span class="kpi-angle">Akumulasi</span>
-      </div>
+      <div class="kpi-header"><span class="kpi-title">Total Terpilah</span><span class="kpi-angle">Akumulasi</span></div>
       <div id="jmlTotal" class="kpi-value">0</div>
-      <div class="kpi-footer">
-        <span>Semua Kategori Valid</span>
-        <span>100%</span>
-      </div>
+      <div class="kpi-footer"><span>Semua Kategori Valid</span><span>100%</span></div>
       <div class="progress-track"><div class="progress-fill"></div></div>
     </div>
   </section>
@@ -615,14 +293,8 @@
       </div>
 
       <div class="lcd-screen">
-        <div class="lcd-item">
-          <span>Status Konveyor (LCD)</span>
-          <strong id="statusMesin">STBY</strong>
-        </div>
-        <div class="lcd-item" style="text-align:right;">
-          <span>Hasil Scan Terakhir</span>
-          <strong id="warnaTerakhir" style="color:#f8fafc;">-</strong>
-        </div>
+        <div class="lcd-item"><span>Status Konveyor (LCD)</span><strong id="statusMesin">STBY</strong></div>
+        <div class="lcd-item" style="text-align:right;"><span>Hasil Scan Terakhir</span><strong id="warnaTerakhir" style="color:#f8fafc;">-</strong></div>
       </div>
 
       <div class="servo-stage">
@@ -642,50 +314,19 @@
     </div>
 
     <div class="panel">
-      <div class="panel-title">
-        <span>Proporsi Distribusi Warna</span>
-      </div>
-      <div class="chart-box">
-        <canvas id="colorChart"></canvas>
-      </div>
+      <div class="panel-title"><span>Proporsi Distribusi Warna</span></div>
+      <div class="chart-box"><canvas id="colorChart"></canvas></div>
     </div>
   </section>
 
-  <!-- BOTTOM SECTION: CONTROLS + LOGS -->
+  <!-- BOTTOM SECTION: HISTORY + LOGS ONLY -->
   <section class="bottom-grid">
     <div class="panel">
-      <div class="panel-title"><span>Kontrol Perangkat & Laporan</span></div>
-      
-      <div class="btn-row">
-        <button class="btn-danger" onclick="kirimPerintahReset()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-          Reset Counter
-        </button>
-        <button class="btn-export" onclick="exportCSV()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Unduh CSV
-        </button>
-      </div>
-
-      <p class="helper-text">
-        Kontrol dan sinkronisasi data berjalan otomatis dua arah secara real-time melalui broker <b>EMQX Serverless (WSS)</b>.
-      </p>
-
-      <div class="panel-banner">
-        <img src="download.jpg" alt="Banner Kontrol">
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-title">
-        <span>Riwayat & Log Komunikasi</span>
-        <button class="btn-secondary" style="padding:4px 10px;font-size:0.72rem;" onclick="bersihkanLog()">Bersihkan</button>
-      </div>
+      <div class="panel-title"><span>Riwayat Pemilahan & Log Telemetri</span></div>
 
       <div id="historyList" class="history-list">
         <div class="history-item" style="border-color:var(--text-dim);color:var(--text-dim);">
-          <span>Menunggu data pemilahan barang...</span>
-          <span>--:--:--</span>
+          <span>Menunggu data pemilahan barang...</span><span>--:--:--</span>
         </div>
       </div>
 
@@ -695,9 +336,6 @@
 </div>
 
 <script>
-  // =========================================================
-  // 1. KONFIGURASI EMQX SERVERLESS
-  // =========================================================
   const EMQX_HOST = "jece65f5.ala.asia-southeast1.emqxsl.com";
   const EMQX_PORT = 8084;
   const EMQX_USER = "dashboard";
@@ -705,14 +343,10 @@
 
   const TOPIC_DATA    = "pemilah/warna/data";
   const TOPIC_STATUS  = "pemilah/warna/status";
-  const TOPIC_KONTROL = "pemilah/warna/kontrol";
   const TOPIC_KONEKSI = "pemilah/warna/koneksi";
 
   let stateData = { merah: 0, hijau: 0, biru: 0, total: 0, warna: "-" };
 
-  // =========================================================
-  // 2. INISIALISASI CHART.JS (DOUGHNUT)
-  // =========================================================
   const ctx = document.getElementById("colorChart").getContext("2d");
   const colorChart = new Chart(ctx, {
     type: "doughnut",
@@ -731,19 +365,13 @@
       maintainAspectRatio: false,
       cutout: "68%",
       plugins: {
-        legend: {
-          position: "bottom",
-          labels: { color: "#94a3b8", font: { family: "Inter", size: 12 }, padding: 16 }
-        }
+        legend: { position: "bottom", labels: { color: "#94a3b8", font: { family: "Inter", size: 12 }, padding: 16 } }
       }
     }
   });
 
-  // =========================================================
-  // 3. KONEKSI MQTT WEBSOCKET
-  // =========================================================
   const brokerUrl = `wss://${EMQX_HOST}:${EMQX_PORT}/mqtt`;
-  const clientId = "ColorSortPro-" + Math.random().toString(16).substr(2, 8);
+  const clientId = "ColorSortPublic-" + Math.random().toString(16).substr(2, 8);
 
   const client = mqtt.connect(brokerUrl, {
     clientId: clientId,
@@ -757,7 +385,7 @@
     updateBadge("mqttBadge", "EMQX", true);
     tambahLog("Terhubung ke broker EMQX (" + EMQX_HOST + ")");
     client.subscribe([TOPIC_DATA, TOPIC_STATUS, TOPIC_KONEKSI], (err) => {
-      if (!err) tambahLog("Subscribe topik data, status & koneksi aktif.");
+      if (!err) tambahLog("Monitoring real-time aktif (Read-Only).");
     });
   });
 
@@ -776,20 +404,13 @@
       updateBadge("espBadge", "ESP32", payload === "ONLINE");
     } else if (topic === TOPIC_DATA) {
       updateBadge("espBadge", "ESP32", true);
-      try {
-        updateTampilan(JSON.parse(payload));
-      } catch (e) {
-        tambahLog("Format JSON tidak valid");
-      }
+      try { updateTampilan(JSON.parse(payload)); } catch (e) {}
     } else if (topic === TOPIC_STATUS) {
       updateBadge("espBadge", "ESP32", true);
       document.getElementById("statusMesin").innerText = payload;
     }
   });
 
-  // =========================================================
-  // 4. PEMBARUAN UI, VISUAL SERVO & GRAFIK
-  // =========================================================
   function updateTampilan(data) {
     if (data.merah !== undefined) stateData.merah = data.merah;
     if (data.hijau !== undefined) stateData.hijau = data.hijau;
@@ -802,7 +423,6 @@
     document.getElementById("jmlBiru").innerText  = stateData.biru;
     document.getElementById("jmlTotal").innerText = stateData.total;
 
-    // Hitung Persentase & Progress Bar
     const tot = stateData.total > 0 ? stateData.total : 1;
     const pM = stateData.total > 0 ? Math.round((stateData.merah / tot) * 100) : 0;
     const pH = stateData.total > 0 ? Math.round((stateData.hijau / tot) * 100) : 0;
@@ -816,11 +436,9 @@
     document.getElementById("barHijau").style.width = pH + "%";
     document.getElementById("barBiru").style.width  = pB + "%";
 
-    // Update Chart.js
     colorChart.data.datasets[0].data = [stateData.merah, stateData.hijau, stateData.biru];
     colorChart.update();
 
-    // Update Warna Terakhir & Visual Servo
     const elWarna = document.getElementById("warnaTerakhir");
     const arm = document.getElementById("servoArm");
     const cap = document.getElementById("servoCaption");
@@ -867,34 +485,6 @@
     if (list.children.length > 15) list.removeChild(list.lastChild);
   }
 
-  // =========================================================
-  // 5. KONTROL RESET & EKSPOR CSV
-  // =========================================================
-  function kirimPerintahReset() {
-    if (client.connected) {
-      client.publish(TOPIC_KONTROL, "RESET");
-      tambahLog("Perintah RESET dikirim ke ESP32 via MQTT");
-    } else {
-      tambahLog("Gagal reset: EMQX belum terhubung");
-    }
-  }
-
-  function exportCSV() {
-    const waktu = new Date().toLocaleString("id-ID");
-    const csvContent = "data:text/csv;charset=utf-8,"
-      + "Waktu Laporan,Merah (45 deg),Hijau (0 deg),Biru (130 deg),Total Terpilah\n"
-      + `"${waktu}",${stateData.merah},${stateData.hijau},${stateData.biru},${stateData.total}\n`;
-
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `Laporan_Pemilah_Warna_${Date.now()}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    tambahLog("File laporan CSV berhasil diunduh.");
-  }
-
   function updateBadge(elementId, label, isOnline) {
     const badge = document.getElementById(elementId);
     badge.querySelector(".txt").innerText = `${label}: ${isOnline ? "Terhubung" : "Terputus"}`;
@@ -907,14 +497,6 @@
     const baris = document.createElement("div");
     baris.innerText = `[${waktu}] ${teks}`;
     logArea.prepend(baris);
-  }
-
-  function bersihkanLog() {
-    document.getElementById("logArea").innerHTML = "";
-    document.getElementById("historyList").innerHTML = `
-      <div class="history-item" style="border-color:var(--text-dim);color:var(--text-dim);">
-        <span>Log dibersihkan...</span><span>--:--:--</span>
-      </div>`;
   }
 
   setInterval(() => {
