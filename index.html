@@ -462,6 +462,23 @@
       line-height: 1.45;
     }
 
+    .panel-banner {
+      margin-top: 16px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      height: 175px;
+      background: #090d16;
+    }
+
+    .panel-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+
     /* HISTORY LIST & TERMINAL */
     .history-list {
       max-height: 120px;
@@ -653,6 +670,10 @@
       <p class="helper-text">
         Kontrol dan sinkronisasi data berjalan otomatis dua arah secara real-time melalui broker <b>EMQX Serverless (WSS)</b>.
       </p>
+
+      <div class="panel-banner">
+        <img src="download.jpg" alt="Banner Kontrol">
+      </div>
     </div>
 
     <div class="panel">
