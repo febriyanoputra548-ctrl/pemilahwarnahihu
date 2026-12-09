@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ColorSort Pro | Industrial IoT Telemetry</title>
+  <title>ErGeBe Color Sorting | Industrial IoT Telemetry</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -74,7 +74,7 @@
       gap: 14px;
     }
 
- .brand-icon {
+    .brand-icon {
       height: 54px;
       padding: 6px 14px;
       border-radius: 12px;
@@ -455,24 +455,6 @@
     }
     .btn-export:hover { background: rgba(16, 185, 129, 0.25); }
 
-    .ip-group {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    input {
-      flex: 1;
-      background: rgba(9, 13, 22, 0.8);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-    }
-    input:focus { outline: none; border-color: var(--cyan); }
-
     .helper-text {
       font-size: 0.74rem;
       color: var(--text-dim);
@@ -535,9 +517,9 @@
 <div class="wrapper">
   <!-- HEADER -->
   <header class="topbar">
-   <div class="brand">
+    <div class="brand">
       <div class="brand-icon">
-        <img src="logo.jpeg" alt="Logo ErGeBe Color Sorting">
+        <img src="logo.png" alt="Logo ErGeBe Color Sorting">
       </div>
       <div class="brand-text">
         <h1>ErGeBe Color Sorting <span class="tag-version">ESP32 + EMQX</span></h1>
@@ -666,15 +648,10 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Unduh CSV
         </button>
-        <button class="btn-secondary" onclick="ambilDataHTTP()">Sync HTTP Lokal</button>
       </div>
 
-      <div class="ip-group">
-        <input type="text" id="espIpInput" placeholder="IP Lokal ESP32 (misal: 192.168.1.15)" value="192.168.1.100">
-        <button class="btn-secondary" onclick="simpanIp()">Simpan IP</button>
-      </div>
       <p class="helper-text">
-        Kontrol utama berjalan dua arah via broker <b>EMQX Serverless (WSS)</b>. Fitur HTTP Lokal hanya aktif jika dashboard dibuka langsung dalam satu jaringan Wi-Fi lokal.
+        Kontrol dan sinkronisasi data berjalan otomatis dua arah secara real-time melalui broker <b>EMQX Serverless (WSS)</b>.
       </p>
     </div>
 
@@ -870,7 +847,7 @@
   }
 
   // =========================================================
-  // 5. KONTROL, EKSPOR CSV & HTTP LOKAL
+  // 5. KONTROL RESET & EKSPOR CSV
   // =========================================================
   function kirimPerintahReset() {
     if (client.connected) {
@@ -878,10 +855,6 @@
       tambahLog("Perintah RESET dikirim ke ESP32 via MQTT");
     } else {
       tambahLog("Gagal reset: EMQX belum terhubung");
-    }
-
-    if (location.protocol !== "https:") {
-      fetch(`http://${document.getElementById("espIpInput").value.trim()}/reset`).catch(() => {});
     }
   }
 
@@ -899,30 +872,6 @@
     link.click();
     document.body.removeChild(link);
     tambahLog("File laporan CSV berhasil diunduh.");
-  }
-
-  function simpanIp() {
-    const ip = document.getElementById("espIpInput").value.trim();
-    localStorage.setItem("esp32_ip", ip);
-    tambahLog("IP ESP32 disimpan: " + ip);
-    ambilDataHTTP();
-  }
-
-  async function ambilDataHTTP() {
-    if (location.protocol === "https:") {
-      tambahLog("Info: Browser memblokir HTTP lokal saat diakses via HTTPS GitHub Pages.");
-      return;
-    }
-    try {
-      const ip = document.getElementById("espIpInput").value.trim();
-      const res = await fetch(`http://${ip}/data`);
-      const data = await res.json();
-      updateTampilan(data);
-      updateBadge("espBadge", "ESP32", true);
-      tambahLog("HTTP GET /data sukses");
-    } catch (err) {
-      tambahLog("HTTP GET gagal (Pastikan 1 Wi-Fi & IP benar)");
-    }
   }
 
   function updateBadge(elementId, label, isOnline) {
@@ -950,11 +899,6 @@
   setInterval(() => {
     document.getElementById("liveClock").innerText = new Date().toLocaleTimeString("id-ID");
   }, 1000);
-
-  window.onload = () => {
-    const savedIp = localStorage.getItem("esp32_ip");
-    if (savedIp) document.getElementById("espIpInput").value = savedIp;
-  };
 </script>
 </body>
 </html>
