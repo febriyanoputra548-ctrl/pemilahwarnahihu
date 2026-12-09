@@ -74,15 +74,21 @@
       gap: 14px;
     }
 
-    .brand-icon {
-      width: 44px;
-      height: 44px;
+ .brand-icon {
+      height: 54px;
+      padding: 6px 14px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 20px rgba(14, 165, 233, 0.35);
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.25);
+    }
+
+    .brand-icon img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
     }
 
     .brand-text h1 {
@@ -529,14 +535,12 @@
 <div class="wrapper">
   <!-- HEADER -->
   <header class="topbar">
-    <div class="brand">
+   <div class="brand">
       <div class="brand-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-        </svg>
+        <img src="logo.png" alt="Logo ErGeBe Color Sorting">
       </div>
       <div class="brand-text">
-        <h1>ColorSort IoT <span class="tag-version">ESP32 + EMQX</span></h1>
+        <h1>ErGeBe Color Sorting <span class="tag-version">ESP32 + EMQX</span></h1>
         <p>Sistem Otomasi Konveyor & Klasifikasi RGB TCS34725</p>
       </div>
     </div>
